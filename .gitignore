@@ -25,6 +25,8 @@ firecrawl/
 
 crawl-output/
 
+node_modules
+
 dist
 .vscode/
 .claude
