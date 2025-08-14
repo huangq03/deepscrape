@@ -39,6 +39,7 @@ export class LLMServiceFactory {
     try {
       // Get configuration
       const apiKey = process.env.OPENAI_API_KEY;
+      const baseUrl = process.env.OPENAI_BASE_URL;
       const organization = process.env.OPENAI_ORGANIZATION;
       const model = process.env.OPENAI_MODEL ?? 'gpt-4o'; // Default to gpt-4o
       
@@ -54,6 +55,7 @@ export class LLMServiceFactory {
       
       return new OpenAIService({
         apiKey,
+        baseUrl,
         organization,
         model
       });

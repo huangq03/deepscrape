@@ -11,6 +11,7 @@ import { logger } from '../utils/logger';
 
 interface OpenAIConfig {
   apiKey: string;
+  baseUrl?: string;
   organization?: string;
   model: string;
 }
@@ -23,6 +24,7 @@ export class OpenAIService implements LLMProvider {
   constructor(config: OpenAIConfig) {
     this.client = new OpenAI({
       apiKey: config.apiKey,
+      baseURL: config.baseUrl,
       organization: config.organization
     });
     this._model = config.model;
